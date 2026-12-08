@@ -1,0 +1,45 @@
+[
+  {
+    "label": "httpyac: Send Request",
+    "command": "httpyac",
+    "args": [
+      "send",
+      "\"./$HTTPYAC_TASK_FILE\"",
+      "--line",
+      "\"$((HTTPYAC_TASK_ROW - 1))\"",
+      "--output",
+      "response"
+    ],
+    "env": {
+      "HTTPYAC_TASK_FILE": "$ZED_FILENAME",
+      "HTTPYAC_TASK_ROW": "$ZED_ROW"
+    },
+    "cwd": "$ZED_DIRNAME",
+    "tags": ["httpyac-request"],
+    "save": "current",
+    "use_new_terminal": false,
+    "allow_concurrent_runs": false,
+    "reveal": "always",
+    "hide": "never"
+  },
+  {
+    "label": "httpyac: Send All Requests",
+    "command": "httpyac",
+    "args": [
+      "send",
+      "\"./$HTTPYAC_TASK_FILE\"",
+      "--all",
+      "--output",
+      "response"
+    ],
+    "env": {
+      "HTTPYAC_TASK_FILE": "$ZED_FILENAME"
+    },
+    "cwd": "$ZED_DIRNAME",
+    "save": "current",
+    "use_new_terminal": false,
+    "allow_concurrent_runs": false,
+    "reveal": "always",
+    "hide": "never"
+  }
+]

@@ -1,0 +1,26 @@
+@baseUrl = https://httpbingo.org
+
+### GET with a query parameter
+# @name getExample
+GET {{baseUrl}}/get?client=httpyac
+Accept: application/json
+
+### POST a JSON body
+# @name jsonExample
+POST {{baseUrl}}/post
+Content-Type: application/json
+
+{
+  "client": "httpyac",
+  "editor": "Zed"
+}
+
+### GET without an explicit method
+{{baseUrl}}/headers
+Accept: application/json
+
+### Read a body relative to this file
+POST {{baseUrl}}/post
+Content-Type: application/json
+
+< ./payload.json
